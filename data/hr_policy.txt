@@ -1,0 +1,116 @@
+COMPANY: TechNova Solutions Pvt. Ltd.
+DOCUMENT: HR Policies – Part 1
+VERSION: 1.0
+LAST UPDATED: 01 January 2026
+
+========================================
+POLICY 1: LEAVE POLICY
+POLICY ID: HR-001
+========================================
+
+1. Annual Leave
+- Every full-time employee receives 18 days of paid annual leave per calendar year.
+- Employees receive 1.5 days of annual leave per completed month of service.
+- Unused annual leave can be carried forward up to a maximum of 10 days.
+- Additional unused leave will expire at the end of the calendar year.
+
+2. Sick Leave
+- Employees receive 12 days of paid sick leave annually.
+- A medical certificate may be required for sick leave exceeding 3 consecutive working days.
+- Employees must inform their reporting manager about sickness as soon as possible.
+
+3. Casual Leave
+- Employees receive 6 days of casual leave annually.
+- Casual leave should be requested at least 2 working days in advance.
+- Casual leave cannot be carried forward.
+
+4. Maternity and Paternity Leave
+- Eligible employees receive maternity benefits according to applicable Indian laws.
+- Eligible male employees receive 10 working days of paid paternity leave.
+- Employees must contact HR for eligibility and documentation.
+
+5. Leave Application
+- Leave requests must be submitted through the HR portal.
+- Manager approval is mandatory.
+- Emergency leave must be communicated directly to the reporting manager.
+- Leave without sufficient balance may be treated as Leave Without Pay (LWP).
+
+========================================
+POLICY 2: ATTENDANCE POLICY
+POLICY ID: HR-002
+========================================
+
+1. Working Hours
+- Standard working hours are 9:30 AM to 6:30 PM, Monday to Friday.
+- Employees must complete 8 working hours per day, excluding lunch breaks.
+- Lunch break is 1 hour.
+- Saturday and Sunday are normally weekly holidays.
+
+2. Attendance Recording
+- Employees must record attendance through the company attendance system.
+- Attendance must be marked at the beginning and end of the working day.
+- Remote employees must follow the remote attendance procedure.
+
+3. Late Arrival
+- Employees arriving after 9:45 AM are marked late.
+- Employees are allowed 3 late arrivals per month without penalty.
+- More than 3 late arrivals may result in a formal warning.
+- Repeated late arrivals may lead to disciplinary action.
+
+4. Early Departure
+- Employees leaving before completing required working hours must obtain manager approval.
+- Unauthorized early departure may be recorded as an attendance violation.
+
+5. Absence
+- Employees must inform their manager if they cannot attend work.
+- Unauthorized absence may result in salary deductions.
+- Three consecutive working days of unexplained absence may trigger an HR investigation.
+
+6. Overtime
+- Overtime must be approved by the reporting manager in advance.
+- Compensation or time-off arrangements are subject to applicable laws and company approval.
+
+7. Attendance Correction
+- Missing or incorrect attendance must be reported to HR within 3 working days.
+
+========================================
+POLICY 3: WORK FROM HOME POLICY
+POLICY ID: HR-003
+========================================
+
+1. Eligibility
+- Full-time employees who have completed 3 months of employment are eligible to request regular work-from-home arrangements.
+- New employees may receive temporary remote work approval from their manager.
+- Eligibility does not guarantee approval.
+
+2. Work From Home Allowance
+- Employees may request up to 8 work-from-home days per month.
+- Requests must be submitted through the HR portal.
+- Reporting manager approval is mandatory.
+- Roles requiring physical office presence may not be eligible.
+
+3. Working Hours
+- Remote employees must follow assigned working hours.
+- Employees must remain available during core hours from 10:00 AM to 5:00 PM.
+- Employees must attend scheduled meetings.
+
+4. Equipment and Security
+- Employees must use company-approved devices.
+- Company devices must not be shared with unauthorized individuals.
+- Sensitive company information must not be accessed through unsecured public networks.
+- Employees must follow company data protection policies.
+
+5. Performance
+- Remote employees must maintain the same productivity and quality standards as office employees.
+- Managers may review performance and task completion.
+
+6. Cancellation
+- Managers may cancel approved remote work arrangements due to business requirements.
+- Employees may be asked to report to the office when necessary.
+
+========================================
+CONTACT INFORMATION
+========================================
+
+HR Department: hr@technova.example
+Payroll Department: payroll@technova.example
