@@ -114,3 +114,4 @@ CONTACT INFORMATION
 
 HR Department: hr@technova.example
 Payroll Department: payroll@technova.example
+manager name = Shubham pundir and also i am the owner of this company.
