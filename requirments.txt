@@ -18,3 +18,17 @@ ipykernel
 
 #web app
 streamlit
+
+# LLM gateways
+
+langchain-openai
+
+## every gateway  -- gives you an openai compatible code 
+
+
+# evaluations 
+
+openevals
+
+# tests (CI smoke test before evaluation/build/deploy)
+pytest
