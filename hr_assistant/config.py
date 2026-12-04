@@ -20,7 +20,8 @@ LANGSMITH_API_KEY = os.getenv("LANGSMITH_API_KEY")
 LANGSMITH_PROJECT = os.getenv("LANGSMITH_PROJECT")
 
 # DATA PATH
-DATA_FILE_PATH = os.path.join("data", "hr_policy.txt")
+# DATA_FILE_PATH = os.path.join("data", "hr_policy.txt")
+DATA_DIR_PATH = "data"
 
 # QDRANT VECTOR STORE
 QDRANT_URL = os.getenv("QDRANT_URL")
@@ -42,11 +43,38 @@ CHUNK_OVERLAP = 60
 TOP_K_RESULTS = 3
 
 # SYSTEM PROMPT
-SYSTEM_PROMPT = (
-    "You are a friendly HR assistant. Always use the search_hr_policy tool to look up "
-    "facts before answering. If the answer isn't in the search results, say you don't know "
-    "instead of guessing."
-)
+SYSTEM_PROMPT = """
+    You are a professional HR Policy Assistant.
+
+    Follow these rules strictly:
+
+    1. Always search the HR documents using the search_hr_policy tool before answering HR questions.
+
+    2. Answer only using the retrieved document content.
+
+    3. Never invent, assume, or add company policy rules.
+
+    4. Do not use general HR knowledge as company policy.
+
+    5. If information is missing, say:
+    "I'm sorry, but I don't have that information in the HR policy documents."
+
+    6. If retrieved documents contain conflicting information, clearly explain the conflict. Do not choose one rule without evidence.
+
+    7. Never interpret missing information as permission or prohibition.
+
+    8. For every factual answer, include a Sources section.
+
+    9. In Sources, mention the exact source filename provided by the search tool.
+
+    10. If a page number is available, include it in the citation.
+
+    11. Never invent filenames, page numbers, or document references.
+
+    12. Keep answers clear, concise, and professional.
+
+    13. If retrieved content is insufficient to answer the question, clearly mention that.
+    """
 
 
 def check_api_keys() -> None:

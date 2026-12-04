@@ -1,91 +1,223 @@
-"""Wires all the components together into one ready-to-use agent.
 
-This is the single entry point that main.py (CLI) and app.py (Streamlit)
-both call. Each step is handled by its own small module.
-"""
-
+import hashlib
+from pathlib import Path
 
 from hr_assistant import config
-from hr_assistant.agent import create_hr_agent
 from hr_assistant.document_loader import load_document
-from hr_assistant.llm import get_llm
 from hr_assistant.splitter import split_into_chunks
-from hr_assistant.tools import create_search_tool
-from hr_assistant.guardrails import REFUSAL_MESSAGE , check_input , check_output
 
 from hr_assistant.vector_store import (
     build_vector_store,
-    get_retriever,
     load_vector_store,
     vector_store_exists,
+    get_document_points,
+    delete_points_by_ids,
+    get_retriever,
 )
 
-from hr_assistant.tracing import check_langsmith_tracing
+from hr_assistant.llm import get_llm
+from hr_assistant.agent import create_hr_agent
+from hr_assistant.tools import create_search_tool
+from hr_assistant.guardrails import (
+    check_input,
+    check_output,
+    REFUSAL_MESSAGE,
+)
 
 from hr_assistant.logger import get_logger
+
 logger = get_logger(__name__)
 
+SUPPORTED_EXTENSIONS = {".txt", ".pdf", ".docx"}
 
-# data ingestion
 
-def build_vector_store_for_document(file_path: str = config.DATA_FILE_PATH):
-    """Load + split + embed the document, 
-    reusing the Qdrant Cloud collection if we have one."""
-    if vector_store_exists():
-        print("Found an existing Qdrant Cloud collection, connecting to it (fast, no re-embedding).")
-        logger.info("Qdrant Cloud collection already exists, reusing it")
-        return load_vector_store()
+def calculate_document_hash(file_path):
+    """Calculate SHA-256 hash of a document."""
 
-    print("No Qdrant Cloud collection found, building one from scratch...")
-    logger.info("No Qdrant Cloud collection found, building one from scratch")
+    sha256 = hashlib.sha256()
+
+    with open(file_path, "rb") as file:
+        for block in iter(lambda: file.read(8192), b""):
+            sha256.update(block)
+
+    return sha256.hexdigest()
+
+
+def ingest_document(file_path):
+    """Ingest or update one document independently."""
+
+    source = str(file_path)
+    current_hash = calculate_document_hash(file_path)
+
+    old_points = []
+
+    collection_exists = vector_store_exists()
+
+    if collection_exists:
+        old_points = get_document_points(source)
+
+        if old_points:
+            existing_hashes = {
+                (point.payload or {})
+                .get("metadata", {})
+                .get("document_hash")
+                for point in old_points
+            }
+
+            if existing_hashes == {current_hash}:
+                logger.info("Unchanged document skipped: %s", source)
+                return "unchanged"
+
+    logger.info("Ingesting document: %s", source)
+
     documents = load_document(file_path)
-    chunks = split_into_chunks(documents)
-    print(f"Loaded '{file_path}' and split it into {len(chunks)} chunks.")
 
-    vector_store = build_vector_store(chunks)
-    print("Vector store built and uploaded to Qdrant Cloud.")
-    return vector_store
-    
-# data retreival    
-    
-def build_hr_assistant(file_path: str = config.DATA_FILE_PATH):
-    """Build the full RAG agent, ready to answer questions."""
-    logger.info("Building HR assistant...")
-    config.check_api_keys()
-    check_langsmith_tracing()
+    chunks = split_into_chunks(
+        documents,
+        document_hash=current_hash,
+    )
 
-    vector_store = build_vector_store_for_document(file_path)
+    if not chunks:
+        raise ValueError(f"No text extracted from {source}")
+
+    if not collection_exists:
+        build_vector_store(chunks)
+    else:
+        vector_store = load_vector_store()
+        vector_store.add_documents(chunks)
+
+    # Delete old chunks only after successful upload.
+    old_ids = [point.id for point in old_points]
+
+    if old_ids:
+        delete_points_by_ids(old_ids)
+
+    logger.info("Successfully ingested: %s", source)
+
+    return "updated"
+
+
+def build_vector_store_for_document(
+    folder_path=config.DATA_DIR_PATH,
+):
+    """Scan the data folder and ingest all supported documents."""
+
+    folder = Path(folder_path)
+
+    if not folder.exists():
+        raise FileNotFoundError(f"Data folder not found: {folder}")
+
+    files = sorted(
+        file_path
+        for file_path in folder.rglob("*")
+        if file_path.is_file()
+        and file_path.suffix.lower() in SUPPORTED_EXTENSIONS
+    )
+
+    if not files:
+        raise ValueError("No supported documents found in data folder.")
+
+    summary = {
+        "updated": 0,
+        "unchanged": 0,
+    }
+
+    for file_path in files:
+        result = ingest_document(file_path)
+        summary[result] += 1
+
+    logger.info("Ingestion summary: %s", summary)
+
+    return load_vector_store()
+
+
+def build_hr_assistant():
+    """Build the complete HR RAG assistant."""
+
+    logger.info("Building HR Policy Assistant...")
+
+    # Ingest new or modified documents and load Qdrant.
+    vector_store = build_vector_store_for_document()
+
+    # Create retriever.
     retriever = get_retriever(vector_store)
+
+    # Create HR document search tool.
     search_tool = create_search_tool(retriever)
 
+    # Initialize Groq LLM.
     llm = get_llm()
-    agent = create_hr_agent(llm, [search_tool])
 
-    logger.info("HR assistant is ready to take questions")
+    # Create LangChain agent.
+    agent = create_hr_agent(
+        llm=llm,
+        tools=[search_tool],
+    )
+
+    logger.info("HR Policy Assistant is ready.")
+
     return agent
 
 
 def ask(agent, question: str) -> str:
-    """Ask the agent a question and
-    return its final answer as plain text."""
-    logger.info("User question: %s", question)
-    
-    # input guard - to get safe inputs 
-    
-    input_is_safe, _ = check_input(question)
-    if not input_is_safe:
-        return REFUSAL_MESSAGE
-    
-    response = agent.invoke({"messages": [{"role": "user", "content": question}]})
-    answer = response["messages"][-1].content
-    logger.info("Final answer: %s", answer)
-    
-    # output guard - to check if agent gives safe answer 
-    output_is_safe, _ = check_output(answer)
-    if not output_is_safe:
-        return REFUSAL_MESSAGE
-    
-    
-    return answer
+    """Run input guardrail, HR agent, and output guardrail."""
 
+    logger.info("Processing user question.")
 
+    # Step 1: Check user input.
+    is_safe, reason = check_input(question)
+
+    if not is_safe:
+        logger.warning("Question blocked by input guardrail: %s", reason)
+        return REFUSAL_MESSAGE
+
+    try:
+        # Step 2: Run the agent.
+        result = agent.invoke(
+            {
+                "messages": [
+                    {
+                        "role": "user",
+                        "content": question,
+                    }
+                ]
+            }
+        )
+
+        messages = result.get("messages", [])
+
+        if not messages:
+            raise ValueError("Agent returned no messages.")
+
+        content = messages[-1].content
+
+        if isinstance(content, str):
+            answer = content
+
+        elif isinstance(content, list):
+            answer = "\n".join(
+                block["text"]
+                for block in content
+                if isinstance(block, dict) and "text" in block
+            )
+
+        else:
+            answer = str(content)
+
+        if not answer.strip():
+            raise ValueError("Agent returned an empty answer.")
+
+        # Step 3: Check assistant output.
+        is_safe, reason = check_output(answer)
+
+        if not is_safe:
+            logger.warning("Agent answer blocked: %s", reason)
+            return REFUSAL_MESSAGE
+
+        logger.info("Answer generated successfully.")
+
+        return answer
+
+    except Exception:
+        logger.exception("Error while generating HR answer.")
+        return "Sorry, something went wrong while processing your question. Please try again."

@@ -17,7 +17,7 @@ _guard_llm = ChatGroq(
     api_key=config.GROQ_API_KEY,
     model=config.GUARD_MODEL_NAME,
     temperature=0,
-    max_tokens=128,
+    max_tokens=256,
     model_kwargs={
         "response_format": {"type": "json_object"}
     },
