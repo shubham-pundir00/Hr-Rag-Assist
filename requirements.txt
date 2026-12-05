@@ -1,0 +1,27 @@
+
+# Core LangChain
+langchain
+langchain-core
+langchain-community
+langchain-text-splitters
+
+# LLM
+langchain-groq
+
+# Embeddings and Vector Database
+langchain-qdrant
+qdrant-client
+
+# Document Loaders
+pypdf
+docx2txt
+
+# Streamlit UI
+streamlit
+
+# Environment Configuration
+python-dotenv
+
+# LangSmith Evaluation and Tracing
+langsmith
+openevals
