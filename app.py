@@ -1,5 +1,5 @@
 
-"""Modern Streamlit UI for HR RAG Assist."""
+"""Modern, compact Streamlit UI for HR RAG Assist."""
 
 import streamlit as st
 
@@ -19,10 +19,23 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+    /* Main application */
     .stApp {
         background: #F5F7FB;
     }
 
+    /* Compact page spacing */
+    [data-testid="stAppViewBlockContainer"],
+    [data-testid="stMainBlockContainer"] {
+        padding-top: 0.4rem !important;
+        padding-bottom: 0.3rem !important;
+    }
+
+    [data-testid="stVerticalBlock"] {
+        gap: 0.55rem !important;
+    }
+
+    /* Sidebar */
     [data-testid="stSidebar"] {
         background: #101827;
     }
@@ -34,69 +47,160 @@ st.markdown("""
     .brand {
         font-size: 25px;
         font-weight: 750;
-        color: #2563EB;
+        color: #60A5FA;
         letter-spacing: -0.7px;
     }
 
+    /* Hero section */
     .hero {
         background: linear-gradient(120deg, #172554, #2563EB);
-        padding: 30px;
-        border-radius: 18px;
+        padding: 17px 24px;
+        border-radius: 16px;
         color: white;
-        margin: 12px 0 25px 0;
+        margin: 2px 0 8px 0;
     }
 
     .hero h1 {
         color: white;
-        font-size: 30px;
-        margin-bottom: 8px;
+        font-size: 27px;
+        margin: 0 0 5px 0;
+        font-weight: 750;
     }
 
     .hero p {
         color: #DBEAFE;
-        margin-bottom: 0;
-        font-size: 15px;
+        margin: 0;
+        font-size: 14px;
     }
 
+    /* Section heading */
+    h3 {
+        margin-top: 4px !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* Suggestion cards */
     .suggestion {
         background: white;
-        padding: 17px;
+        padding: 15px 16px;
         border: 1px solid #E2E8F0;
         border-radius: 13px;
-        min-height: 100px;
+        min-height: 76px;
+        box-sizing: border-box;
+        transition: all 0.2s ease;
+    }
+
+    .suggestion:hover {
+        border-color: #93C5FD;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.08);
     }
 
     .suggestion-title {
         font-weight: 650;
         color: #172554;
-        font-size: 15px;
+        font-size: 14px;
     }
 
     .suggestion-desc {
         color: #64748B;
         font-size: 12px;
+        margin-top: 5px;
+        line-height: 1.5;
     }
 
+    /* Suggestion button spacing */
+    .suggestion-button {
+        margin-top: 12px;
+        margin-bottom: 12px;
+    }
+
+    .suggestion-button .stButton button {
+        min-height: 36px;
+        padding: 5px 10px;
+        border-radius: 9px;
+        font-weight: 550;
+    }
+
+    /* General buttons */
+    .stButton button {
+        border-radius: 9px;
+        font-weight: 550;
+    }
+
+    /* Chat messages */
     [data-testid="stChatMessage"] {
         border: 1px solid #E5EAF2;
         border-radius: 14px;
-        padding: 14px;
+        padding: 12px;
         background: white;
     }
 
+    /* Chat input */
     [data-testid="stChatInput"] {
         border-radius: 14px;
     }
 
+    /* Footer */
     .footer {
         text-align: center;
         color: #94A3B8;
-        font-size: 12px;
-        padding: 20px 0;
+        font-size: 10px;
+        padding: 4px 0;
+        margin: 0;
     }
 
-    #MainMenu, footer {
-        visibility: hidden;
+    /* Hide Streamlit toolbar and branding */
+    #MainMenu,
+    [data-testid="stToolbar"],
+    [data-testid="stHeader"],
+    [data-testid="stFooter"],
+    .stDeployButton {
+        display: none !important;
+    }
+
+    /* Smaller laptop screens */
+    @media (max-height: 800px) {
+        .hero {
+            padding: 12px 20px;
+            margin-bottom: 5px;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+        }
+
+        .suggestion {
+            min-height: 68px;
+            padding: 11px 13px;
+        }
+
+        .suggestion-button {
+            margin-top: 7px;
+            margin-bottom: 8px;
+        }
+
+        [data-testid="stVerticalBlock"] {
+            gap: 0.4rem !important;
+        }
+
+        .footer {
+            display: none;
+        }
+    }
+
+    /* Mobile screens */
+    @media (max-width: 768px) {
+        .hero {
+            padding: 16px;
+        }
+
+        .hero h1 {
+            font-size: 22px;
+        }
+
+        .suggestion {
+            min-height: 76px;
+        }
     }
 </style>
 """, unsafe_allow_html=True)
@@ -191,10 +295,13 @@ if not st.session_state.messages:
         ("⏰ Attendance", "What are the attendance rules?"),
     ]
 
-    columns = st.columns(2)
+    columns = st.columns(2, gap="large")
 
     for index, (title, question_text) in enumerate(suggestions):
+
         with columns[index % 2]:
+
+            # Card
             st.markdown(
                 f"""
                 <div class="suggestion">
@@ -207,13 +314,22 @@ if not st.session_state.messages:
                 unsafe_allow_html=True,
             )
 
-            if st.button(
-                f"Ask about {title.split(' ', 1)[-1]}",
-                key=f"suggestion_{index}",
-                use_container_width=True,
-            ):
-                st.session_state.pending_question = question_text
-                st.rerun()
+            # Separate button container with proper spacing
+            with st.container(key=f"suggestion_button_{index}"):
+                st.markdown(
+                    '<div class="suggestion-button">',
+                    unsafe_allow_html=True,
+                )
+
+                if st.button(
+                    f"Ask about {title.split(' ', 1)[-1]}",
+                    key=f"suggestion_{index}",
+                    use_container_width=True,
+                ):
+                    st.session_state.pending_question = question_text
+                    st.rerun()
+
+                st.markdown("</div>", unsafe_allow_html=True)
 
 
 # ---------------- CHAT HISTORY ----------------
@@ -253,7 +369,9 @@ if question:
 
     with st.chat_message("assistant", avatar="🤖"):
 
-        with st.spinner("Searching HR documents and preparing your answer..."):
+        with st.spinner(
+            "Searching HR documents and preparing your answer..."
+        ):
 
             try:
                 agent = get_agent()
@@ -278,8 +396,7 @@ if question:
 
 st.markdown("""
 <div class="footer">
-    Powered by Shubham Kumar <br>
-    <br>
-    Always verify important HR decisions with your HR department.
+    Powered by Shubham Kumar ·
+    Always verify important HR decisions with HR.
 </div>
 """, unsafe_allow_html=True)
