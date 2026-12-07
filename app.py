@@ -152,7 +152,9 @@ st.markdown("""
         padding: 4px 0;
         margin: 0;
     }
-
+    [data-testid="stToolbar"] {
+        display: none;
+    }
     /* Smaller laptop screens */
     @media (max-height: 800px) {
         .hero {
