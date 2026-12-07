@@ -19,6 +19,10 @@ st.set_page_config(
 
 st.markdown("""
 <style>
+    /* Hide only the Deploy button */
+    [data-testid="stAppDeployButton"] {
+        display: none !important;
+    }
     /* Main application */
     .stApp {
         background: #F5F7FB;
@@ -27,7 +31,7 @@ st.markdown("""
     /* Compact page spacing */
     [data-testid="stAppViewBlockContainer"],
     [data-testid="stMainBlockContainer"] {
-        padding-top: 0.4rem !important;
+        padding-top: 3rem !important;
         padding-bottom: 0.3rem !important;
     }
 
@@ -57,7 +61,7 @@ st.markdown("""
         padding: 17px 24px;
         border-radius: 16px;
         color: white;
-        margin: 2px 0 8px 0;
+        margin: 6px 0 8px 0;
     }
 
     .hero h1 {
@@ -149,15 +153,6 @@ st.markdown("""
         margin: 0;
     }
 
-    /* Hide Streamlit toolbar and branding */
-    #MainMenu,
-    [data-testid="stToolbar"],
-    [data-testid="stHeader"],
-    [data-testid="stFooter"],
-    .stDeployButton {
-        display: none !important;
-    }
-
     /* Smaller laptop screens */
     @media (max-height: 800px) {
         .hero {
@@ -191,7 +186,7 @@ st.markdown("""
     /* Mobile screens */
     @media (max-width: 768px) {
         .hero {
-            padding: 16px;
+            padding: 9px;
         }
 
         .hero h1 {
@@ -301,7 +296,6 @@ if not st.session_state.messages:
 
         with columns[index % 2]:
 
-            # Card
             st.markdown(
                 f"""
                 <div class="suggestion">
@@ -314,8 +308,8 @@ if not st.session_state.messages:
                 unsafe_allow_html=True,
             )
 
-            # Separate button container with proper spacing
             with st.container(key=f"suggestion_button_{index}"):
+
                 st.markdown(
                     '<div class="suggestion-button">',
                     unsafe_allow_html=True,

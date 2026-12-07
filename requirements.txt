@@ -21,7 +21,3 @@ streamlit
 
 # Environment Configuration
 python-dotenv
-
-# LangSmith Evaluation and Tracing
-langsmith
-openevals
