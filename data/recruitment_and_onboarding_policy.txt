@@ -1,0 +1,44 @@
+TECHNOVA SOLUTIONS PVT. LTD.
+RECRUITMENT AND ONBOARDING POLICY
+
+Policy ID: HR-005
+Version: 1.0
+Last Updated: 07 December 2026
+Document Type: Sample HR Policy
+
+1. PURPOSE
+This policy describes the general process for hiring and onboarding employees.
+
+2. RECRUITMENT PROCESS
+- Hiring requests should be approved by the relevant department head.
+- Job descriptions should describe the role, responsibilities, and required skills.
+- Candidates may participate in one or more interviews or assessments.
+- Selection decisions should be based on role-related criteria and documented feedback.
+- HR coordinates the offer process and communicates the approved terms.
+
+3. PRE-EMPLOYMENT DOCUMENTATION
+Depending on the role and applicable requirements, selected candidates may be asked to provide:
+- Identity and address proof.
+- Education and experience documents.
+- Bank details for payroll processing.
+- Tax and statutory declarations where applicable.
+
+Documents should be collected and handled securely.
+
+4. OFFER AND ACCEPTANCE
+- Employment terms must be communicated in the official offer letter.
+- Candidates should review and accept the offer before joining.
+- Any change to agreed terms must be documented by the authorized company representative.
+
+5. ONBOARDING
+- HR coordinates joining formalities and required documentation.
+- The reporting manager explains role expectations and initial responsibilities.
+- Employees should receive access to relevant systems and workplace resources based on authorization.
+- New employees should be informed about applicable company policies.
+
+6. PROBATION AND ROLE EXPECTATIONS
+Any probation period, confirmation criteria, or notice requirements must be stated in the employee's offer or appointment documentation. Employees should contact HR for clarification.
+
+Contact: HR Department — hr@technova.example
+
+Note: This is a fictional sample policy for demonstrating the HR Assist RAG application. Actual employment terms must be defined in approved company documents.

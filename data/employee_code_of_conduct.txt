@@ -1,0 +1,40 @@
+TECHNOVA SOLUTIONS PVT. LTD.
+EMPLOYEE CODE OF CONDUCT
+
+Policy ID: HR-004
+Version: 1.0
+Last Updated: 07 December 2026
+Document Type: Sample HR Policy
+
+1. PURPOSE
+This policy describes the professional behaviour expected from employees of TechNova Solutions Pvt. Ltd.
+
+2. RESPECTFUL WORKPLACE
+- Employees must treat colleagues, customers, vendors, and visitors with courtesy and respect.
+- Harassment, bullying, discrimination, threats, and abusive language are not acceptable.
+- Employees should raise workplace concerns through their reporting manager or HR.
+
+3. PROFESSIONAL RESPONSIBILITIES
+- Employees are expected to perform assigned duties responsibly and honestly.
+- Employees should communicate delays, blockers, and work-related risks promptly.
+- Company meetings should be attended on time unless an absence is approved.
+
+4. CONFIDENTIALITY
+- Employees must protect confidential business, employee, and customer information.
+- Internal information must not be shared with unauthorized people.
+- Confidential documents should be stored only in company-approved locations.
+
+5. CONFLICT OF INTEREST
+- Employees should disclose any personal or financial interest that may affect their work decisions.
+- Employees must not use their position to obtain improper personal benefits.
+
+6. COMPANY PROPERTY
+- Company property must be used responsibly and primarily for authorized business purposes.
+- Loss, damage, or suspected misuse of company property should be reported to the appropriate manager.
+
+7. REPORTING AND REVIEW
+Concerns about possible violations may be reported to HR. Reports will be reviewed according to company procedures. Corrective action, where appropriate, will depend on the facts and applicable company rules.
+
+Contact: HR Department — hr@technova.example
+
+Note: This is a fictional sample policy for demonstrating the HR Assist RAG application. It is not legal advice or an approved employment contract.
